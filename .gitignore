@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.bak
+*.bak-*
+node_modules/
+__pycache__/
+.venv/
