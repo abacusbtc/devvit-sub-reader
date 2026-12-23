@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "sub-reader-template",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "scope": "user"
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Thread read probe",
+        "description": "Check whether this app can read a thread by URL",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/probe-form"
+      },
+      {
+        "label": "Export thread text",
+        "description": "Log the post and every comment as JSON lines",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/export-form"
+      }
+    ]
+  },
+  "forms": {
+    "probeForm": "/internal/form/probe-submit",
+    "exportForm": "/internal/form/export-submit"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "sub_reader_dev"
+  },
+  "scheduler": {
+    "tasks": {
+      "harvest": {
+        "endpoint": "/internal/scheduler/harvest",
+        "cron": "*/30 * * * *"
+      }
+    }
+  }
+}
